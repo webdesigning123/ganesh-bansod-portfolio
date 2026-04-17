@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganesh Bansod — Product Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,300;0,700;1,300;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #111111;
+      --bg-3: #1a1a1a;
+      --border: rgba(255,255,255,0.08);
+      --text: #f0f0f0;
+      --muted: #888;
+      --accent: #FF6B35;
+      --accent-2: #FFD166;
+      --green: #06D6A0;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(10,10,10,0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 160px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 20%, rgba(255,107,53,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(6,214,160,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      width: fit-content;
+    }
+    .hero-tag-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(56px, 8vw, 120px);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -3px;
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .hero-desc {
+      max-width: 480px;
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 500; }
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      flex-shrink: 0;
+    }
+    .stat { text-align: right; }
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px; left: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .scroll-line {
+      width: 48px; height: 1px;
+      background: var(--muted);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 120px 48px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 64px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-cards {
+      display: grid;
+      gap: 16px;
+    }
+    .about-card {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .about-card:hover {
+      border-color: rgba(255,107,53,0.3);
+      transform: translateY(-2px);
+    }
+    .about-card-icon { font-size: 28px; margin-bottom: 12px; }
+    .about-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .about-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--bg); }
+    .exp-list { display: flex; flex-direction: column; gap: 2px; }
+    .exp-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transition: transform 0.3s;
+      transform-origin: bottom;
+    }
+    .exp-item:hover::before,
+    .exp-item.active::before { transform: scaleY(1); }
+    .exp-item:hover,
+    .exp-item.active { background: var(--bg-2); border-color: rgba(255,107,53,0.2); }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .exp-meta {}
+    .exp-company {
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'Fraunces', serif;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .exp-role { font-size: 15px; color: var(--accent); font-weight: 500; }
+    .exp-period {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--bg-3);
+      padding: 6px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .exp-body {
+      margin-top: 24px;
+      display: none;
+    }
+    .exp-item.active .exp-body { display: block; }
+    .exp-body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .exp-body li {
+      display: flex;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .exp-body li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .exp-tag {
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: rgba(255,107,53,0.1);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── SKILLS ── */
+    #skills {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .skill-card {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .skill-card:hover {
+      border-color: rgba(255,107,53,0.3);
+      transform: translateY(-4px);
+    }
+    .skill-card-num {
+      font-family: 'Fraunces', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: rgba(255,107,53,0.2);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .skill-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+    .skill-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .skill-item {
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* ── TIMELINE / EDU ── */
+    #education { background: var(--bg); }
+    .edu-cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .edu-block h3 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .edu-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+    .edu-card h4 {
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Fraunces', serif;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    .edu-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .edu-card .edu-year {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .award-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+    }
+    .award-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .award-item h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .award-item p { font-size: 13px; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .contact-inner { max-width: 700px; margin: 0 auto; }
+    .contact-inner .section-title { margin-bottom: 24px; }
+    .contact-inner p {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .contact-btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .contact-btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+    .contact-btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .contact-btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .contact-info {
+      margin-top: 64px;
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .contact-info-item { font-size: 14px; color: var(--muted); }
+    .contact-info-item a { color: var(--text); text-decoration: none; }
+    .contact-info-item a:hover { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── DIVIDER ── */
+    .marquee-wrap {
+      background: var(--accent);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.5);
+      padding: 0 32px;
+    }
+    .marquee-dot { color: rgba(0,0,0,0.3); }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 140px 24px 64px; }
+      .hero h1 { font-size: clamp(44px, 12vw, 80px); letter-spacing: -2px; }
+      .hero-bottom { flex-direction: column; gap: 32px; }
+      .hero-stats { justify-content: flex-start; }
+      section { padding: 80px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .edu-cert-grid { grid-template-columns: 1fr; }
+      .exp-header { flex-direction: column; gap: 12px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+      .scroll-hint { display: none; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GB.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">
+    <span class="hero-tag-dot"></span>
+    Available for new opportunities
+  </div>
+  <h1>
+    Ganesh<br /><em>Bansod</em>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      <strong>Lead Product Designer at Noon Minutes.</strong> 5+ years crafting
+      user-centered experiences for millions. Ex Meesho, BookMyShow &amp; Procol.
+      Based in <strong>Dubai, UAE</strong>.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">35M+</div>
+        <div class="stat-label">Users Impacted</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Top Companies</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Product Design</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">User Research</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Design Systems</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">0→1 Products</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Mobile &amp; Desktop</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Team Leadership</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Interaction Design</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Prototyping</span><span class="marquee-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Product Design</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">User Research</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Design Systems</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">0→1 Products</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Mobile &amp; Desktop</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Team Leadership</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Interaction Design</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Prototyping</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title fade-up">Beauty meets<br />functionality.</div>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>
+        I'm a <strong>product designer with 5+ years of experience</strong> solving complex
+        problems through interactive, user-centered designs. My work has shipped to
+        <strong>millions of users</strong> and driven measurable business impact.
+      </p>
+      <p>
+        Currently building <strong>Noon Minutes</strong> — the ultra-fast delivery arm of Noon,
+        making groceries and essentials available to customers across UAE, Saudi Arabia,
+        and Egypt in <strong>under 15 minutes</strong>.
+      </p>
+      <p>
+        I value honesty, risk appetite, and mission-driven work. I bring my full self to
+        every problem — from <strong>early discovery research</strong> to
+        <strong>final launch</strong> and beyond.
+      </p>
+    </div>
+    <div class="about-cards">
+      <div class="about-card fade-up">
+        <div class="about-card-icon">🎯</div>
+        <h3>Mission-Driven Design</h3>
+        <p>I work on products that matter — experiences that reach and improve the lives of millions of real people.</p>
+      </div>
+      <div class="about-card fade-up">
+        <div class="about-card-icon">🔬</div>
+        <h3>Research-Grounded</h3>
+        <p>Every design decision is backed by user research. I discover problems before designing solutions.</p>
+      </div>
+      <div class="about-card fade-up">
+        <div class="about-card-icon">🛠️</div>
+        <h3>End-to-End Ownership</h3>
+        <p>From problem discovery to feature launch — I own the full design lifecycle and collaborate tightly with engineering.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="section-title fade-up">Where I've<br />done the work.</div>
+  <div class="exp-list">
+
+    <div class="exp-item active fade-up" onclick="toggleExp(this)">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-company">Noon</div>
+          <div class="exp-role">Lead Product Designer, Noon Minutes</div>
+        </div>
+        <div class="exp-period">Mar 2026 – Present · 1y 7m</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Leading design for Noon Minutes — the ultra-fast delivery platform operating across UAE, Saudi Arabia, and Egypt.</li>
+          <li>Driving 0→1 critical initiatives that bring instant commerce to life for millions of customers.</li>
+          <li>Owning and evolving the design system to ensure consistency and speed across the product.</li>
+          <li>Mentoring junior designers and raising the bar for UX quality across the team.</li>
+          <li>Previously served as Senior Product Designer (Oct 2024 – Mar 2026), building core consumer experiences before stepping up to lead.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Quick Commerce</span>
+          <span class="exp-tag">Design Systems</span>
+          <span class="exp-tag">Leadership</span>
+          <span class="exp-tag">0→1</span>
+          <span class="exp-tag">UAE · KSA · Egypt</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up" onclick="toggleExp(this)">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-company">Meesho</div>
+          <div class="exp-role">Senior Product Designer → Product Designer II</div>
+        </div>
+        <div class="exp-period">Mar 2022 – Oct 2024 · 2y 8m</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>As Senior Designer: Worked with the Activation team, impacting <strong>35 million monthly active users</strong> by solving trust challenges and lowering barriers to trial.</li>
+          <li>Designed the first-order experience, resulting in a <strong>3% increase in activations</strong> — a significant win at Meesho's scale.</li>
+          <li>Conducted extensive experimentation on social commerce and trust markers to enhance user confidence and engagement.</li>
+          <li>As Product Designer II: Owned homepage and product detail page experiences for 100M+ users.</li>
+          <li>End-to-end ownership: problem discovery → user research → concept development → testing → launch.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Social Commerce</span>
+          <span class="exp-tag">Activation</span>
+          <span class="exp-tag">Trust Design</span>
+          <span class="exp-tag">35M MAU</span>
+          <span class="exp-tag">A/B Testing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up" onclick="toggleExp(this)">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-company">BookMyShow</div>
+          <div class="exp-role">Product Designer</div>
+        </div>
+        <div class="exp-period">Oct 2020 – Mar 2022 · 1y 6m</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Improved product discovery on the e-commerce storefront, reducing bounce rate by <strong>16%</strong> and driving steady revenue growth.</li>
+          <li>Designed the <strong>COVID-19 vaccine slot booking portal</strong> — enabling more predictable slot availability and transparency. 2,000+ slots booked.</li>
+          <li>Designed BookMyShow's <strong>B2B event manager app</strong>, streamlining ground operations and significantly reducing training time and costs.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">E-commerce</span>
+          <span class="exp-tag">B2B</span>
+          <span class="exp-tag">Civic Design</span>
+          <span class="exp-tag">Discovery</span>
+          <span class="exp-tag">-16% Bounce Rate</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up" onclick="toggleExp(this)">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-company">Procol</div>
+          <div class="exp-role">Product Designer (Internship)</div>
+        </div>
+        <div class="exp-period">May – Aug 2020 · 4m</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Translated client requirements into product feature lists and designed web and mobile interfaces.</li>
+          <li>Crafted an animated logo and produced marketing assets including reports, case studies, and emails.</li>
+          <li>Contributed to the company website redesign (procol.in).</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">B2B SaaS</span>
+          <span class="exp-tag">Branding</span>
+          <span class="exp-tag">Web Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up" onclick="toggleExp(this)">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-company">Maximl</div>
+          <div class="exp-role">UX Design Intern</div>
+        </div>
+        <div class="exp-period">May – Jul 2019 · 3m</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Conducted initial user research and synthesized findings.</li>
+          <li>Collaborated with PMs on ideation and concept development.</li>
+          <li>Delivered final mockups and worked closely with developers to build the product.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">User Research</span>
+          <span class="exp-tag">UI/UX</span>
+          <span class="exp-tag">IITM Research Park</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills &amp; Craft</div>
+  <div class="section-title fade-up">What I bring<br />to the table.</div>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-card-num">01</div>
+      <h3>Product Design</h3>
+      <p>End-to-end ownership of complex product experiences — from ambiguous problem spaces to polished, shipped features.</p>
+      <div class="skill-items">
+        <span class="skill-item">Figma</span>
+        <span class="skill-item">Prototyping</span>
+        <span class="skill-item">Interaction Design</span>
+        <span class="skill-item">Visual Design</span>
+        <span class="skill-item">0→1</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-num">02</div>
+      <h3>User Research</h3>
+      <p>Grounding every design decision in real user insight. I find problems worth solving before designing solutions.</p>
+      <div class="skill-items">
+        <span class="skill-item">User Interviews</span>
+        <span class="skill-item">Usability Testing</span>
+        <span class="skill-item">A/B Testing</span>
+        <span class="skill-item">Data Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-num">03</div>
+      <h3>Design Systems</h3>
+      <p>Building and maintaining scalable component libraries that empower teams to ship faster with greater consistency.</p>
+      <div class="skill-items">
+        <span class="skill-item">Component Libraries</span>
+        <span class="skill-item">Token Systems</span>
+        <span class="skill-item">Documentation</span>
+        <span class="skill-item">Governance</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-num">04</div>
+      <h3>Leadership</h3>
+      <p>Mentoring junior designers, aligning cross-functional teams, and driving design culture across organizations.</p>
+      <div class="skill-items">
+        <span class="skill-item">Team Management</span>
+        <span class="skill-item">Team Building</span>
+        <span class="skill-item">Mentorship</span>
+        <span class="skill-item">Stakeholder Mgmt</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-num">05</div>
+      <h3>Platform Expertise</h3>
+      <p>Deep experience designing across iOS, Android, and web — with a strong sense for platform conventions and native patterns.</p>
+      <div class="skill-items">
+        <span class="skill-item">Mobile (iOS/Android)</span>
+        <span class="skill-item">Web</span>
+        <span class="skill-item">Responsive Design</span>
+        <span class="skill-item">B2B &amp; B2C</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-num">06</div>
+      <h3>Collaboration</h3>
+      <p>Working fluidly with engineers, PMs, and stakeholders to ensure designs ship with fidelity and business alignment.</p>
+      <div class="skill-items">
+        <span class="skill-item">Design Handoff</span>
+        <span class="skill-item">Agile</span>
+        <span class="skill-item">Cross-functional</span>
+        <span class="skill-item">Storytelling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education &amp; Recognition</div>
+  <div class="section-title fade-up">Built on a solid<br />foundation.</div>
+  <div class="edu-cert-grid">
+    <div>
+      <div class="edu-block">
+        <h3>Education</h3>
+        <div class="edu-card fade-up">
+          <h4>National Institute of Technology, Rourkela</h4>
+          <p>Bachelor's degree in Industrial and Product Design</p>
+          <span class="edu-year">2016 – 2020</span>
+        </div>
+      </div>
+      <div class="edu-block" style="margin-top: 48px;">
+        <h3>Certifications</h3>
+        <div class="edu-card fade-up">
+          <h4>User Interface Design</h4>
+          <p>5-course specialization by University of Minnesota on Coursera</p>
+          <span class="edu-year">Coursera · UMN</span>
+        </div>
+        <div class="edu-card fade-up">
+          <h4>User Research and Design</h4>
+          <p>Formal certification in research methodologies and design thinking</p>
+          <span class="edu-year">Certified</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="edu-block">
+        <h3>Honors &amp; Awards</h3>
+        <div class="award-item fade-up">
+          <div class="award-icon">🏆</div>
+          <div>
+            <h4>ASME Product Modifications Challenge</h4>
+            <p>Recognized for outstanding product design and engineering innovation.</p>
+          </div>
+        </div>
+        <div class="award-item fade-up">
+          <div class="award-icon">⭐</div>
+          <div>
+            <h4>Extra Mile Award</h4>
+            <p>Awarded for going above and beyond in delivering exceptional work and impact.</p>
+          </div>
+        </div>
+        <div class="award-item fade-up">
+          <div class="award-icon">🌍</div>
+          <div>
+            <h4>IIT Guwahati Product Design</h4>
+            <p>Designed a safe, portable solar cooking device for Indian cooking techniques — physical prototype delivered.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get In Touch</div>
+    <div class="section-title fade-up">Let's build<br />something great.</div>
+    <p class="fade-up">
+      Open to senior design roles, freelance engagements, and conversations
+      about design, craft, and ambitious products. I respond to every message.
+    </p>
+    <div class="contact-links fade-up">
+      <a href="mailto:ganeshbansod088@gmail.com" class="contact-btn contact-btn-primary">
+        ✉ Send me an email
+      </a>
+      <a href="https://www.linkedin.com/in/ganeshbansod" target="_blank" class="contact-btn contact-btn-secondary">
+        LinkedIn
+      </a>
+      <a href="https://designerganesh.framer.website/" target="_blank" class="contact-btn contact-btn-secondary">
+        Portfolio
+      </a>
+    </div>
+    <div class="contact-info">
+      <div class="contact-info-item">
+        📍 Dubai, UAE
+      </div>
+      <div class="contact-info-item">
+        📱 <a href="tel:+971553737844">+971 55 373 7844</a>
+      </div>
+      <div class="contact-info-item">
+        ✉ <a href="mailto:ganeshbansod088@gmail.com">ganeshbansod088@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Ganesh Bansod. All rights reserved.</span>
+  <span>Designed with care · Dubai, UAE</span>
+</footer>
+
+<script>
+  // Accordion for experience items
+  function toggleExp(el) {
+    const isActive = el.classList.contains('active');
+    document.querySelectorAll('.exp-item').forEach(e => e.classList.remove('active'));
+    if (!isActive) el.classList.add('active');
+  }
+
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(entry.target.parentElement.children).indexOf(entry.target)));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
